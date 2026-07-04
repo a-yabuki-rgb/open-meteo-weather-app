@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef7ff" />
+    <title>Sora — 天気予報</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sora ホーム"><span class="brand-mark">S</span><span>Sora</span></a>
+      <form class="search" id="search-form" role="search">
+        <span class="search-icon">⌕</span>
+        <input id="city-input" type="search" placeholder="都市名を検索（例：札幌、東京）" autocomplete="off" aria-label="都市名" />
+        <button type="submit">検索</button>
+      </form>
+      <div class="header-actions">
+        <button class="location-button" id="location-button" type="button"><span>⌖</span><span class="desktop-label">現在地</span></button>
+        <div class="unit-switch" aria-label="温度単位">
+          <button class="unit active" data-unit="celsius" type="button">°C</button><button class="unit" data-unit="fahrenheit" type="button">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <section class="hero card" id="hero">
+        <div class="hero-copy">
+          <p class="date" id="current-date">—</p>
+          <div class="place-line"><h1 id="place-name">東京</h1><span id="country-name">日本</span></div>
+          <p class="summary" id="weather-summary">天気を読み込んでいます</p>
+          <div class="temperature-row"><span class="weather-icon" id="current-icon">☀️</span><strong id="current-temp">--°</strong></div>
+          <p class="feels" id="feels-like">体感温度 --°</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-icon">💧</span><div><small>湿度</small><strong id="humidity">--%</strong></div></div>
+          <div class="stat"><span class="stat-icon">≋</span><div><small>風速</small><strong id="wind">-- km/h</strong></div></div>
+          <div class="stat"><span class="stat-icon">☂</span><div><small>降水量</small><strong id="precipitation">-- mm</strong></div></div>
+          <div class="stat"><span class="stat-icon">☀</span><div><small>紫外線</small><strong id="uv">--</strong></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><p>HOURLY</p><h2>今日の天気</h2></div><span id="updated-at">—</span></div>
+        <div class="hourly-scroll card" id="hourly-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><p>WEEKLY</p><h2>7日間の予報</h2></div></div>
+        <div class="forecast-grid" id="daily-list"></div>
+      </section>
+      <footer>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
